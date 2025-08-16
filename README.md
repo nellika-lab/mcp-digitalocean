@@ -1,8 +1,24 @@
-# MCP DigitalOcean Integration
+# MCP DigitalOcean Integration - Enhanced with SSH Key Support
 
-MCP DigitalOcean Integration is an open-source project that provides a comprehensive interface for managing DigitalOcean resources and performing actions using the [DigitalOcean API](https://docs.digitalocean.com/reference/api/). Built on top of the [godo](https://github.com/digitalocean/godo) library and the [MCP framework](https://github.com/mark3labs/mcp-go), this project exposes a wide range of tools to simplify cloud infrastructure management.
+[![Enhanced](https://img.shields.io/badge/Enhanced-SSH%20Keys%20%26%20Modern%20Linux-green)](https://github.com/nellika-lab/mcp-digitalocean)
+[![Rocky Linux Compatible](https://img.shields.io/badge/Rocky%20Linux-Compatible-blue)](https://rockylinux.org/)
+[![Backwards Compatible](https://img.shields.io/badge/Backwards-Compatible-orange)](https://github.com/nellika-lab/mcp-digitalocean)
 
-> DISCLAIMER: “Use of MCP technology to interact with your DigitalOcean account [can come with risks](https://www.wiz.io/blog/mcp-security-research-briefing)”
+This is an **enhanced version** of the MCP DigitalOcean Integration that provides a comprehensive interface for managing DigitalOcean resources and performing actions using the [DigitalOcean API](https://docs.digitalocean.com/reference/api/). Built on top of the [godo](https://github.com/digitalocean/godo) library and the [MCP framework](https://github.com/mark3labs/mcp-go), this project exposes a wide range of tools to simplify cloud infrastructure management.
+
+## 🚀 **NEW: SSH Key Support for Modern Linux Distributions**
+
+This enhanced version specifically addresses the critical issue with **Rocky Linux** and other modern distributions that require SSH key authentication instead of root passwords. Now you can create droplets with proper SSH key support!
+
+### Key Enhancements:
+- ✅ **SSH Key Parameter Support** - Direct SSH key ID specification
+- ✅ **Environment Variable Fallback** - `DIGITALOCEAN_DEFAULT_SSH_KEYS` for automation
+- ✅ **Rocky Linux Compatible** - Works with modern Linux distributions
+- ✅ **Additional Parameters** - Private networking, IPv6, tags, VPC UUID support
+- ✅ **Full Backwards Compatibility** - All existing configurations continue to work
+- ✅ **Comprehensive Testing** - 35+ test cases ensuring reliability
+
+> DISCLAIMER: "Use of MCP technology to interact with your DigitalOcean account [can come with risks](https://www.wiz.io/blog/mcp-security-research-briefing)"
 
 ## Installation
 
@@ -167,6 +183,41 @@ The MCP DigitalOcean Integration supports the following services, allowing users
 | **databases**   | Provision, manage, and monitor managed database clusters (Postgres, MySQL, Redis, etc.).                           |
 | **marketplace** | Discover and manage DigitalOcean Marketplace applications.                                                         |
 | **doks**        | Manage DigitalOcean Kubernetes clusters and node pools.                                                            |                                                   |
+
+## 🔑 SSH Key Support Usage Examples
+
+### Environment Variable Approach
+
+```bash
+# Set default SSH keys that will be used for all droplets when SshKeys parameter is not specified
+export DIGITALOCEAN_DEFAULT_SSH_KEYS="12345,67890"
+```
+
+### Direct Parameter Approach
+
+```json
+{
+  "Name": "rocky-server",
+  "Size": "s-1vcpu-1gb", 
+  "ImageID": 123456789,
+  "Region": "nyc3",
+  "SshKeys": [12345, 67890],
+  "PrivateNetworking": true,
+  "IPv6": true,
+  "Tags": ["production", "web"],
+  "Backup": true,
+  "VpcUuid": "vpc-12345678"
+}
+```
+
+### Create Rocky Linux Droplet with SSH Keys
+
+```bash
+npx @digitalocean/mcp --services droplets
+```
+
+Then make a request to the `droplet-create` tool with SSH keys specified.
+
 ---
 ### Service Documentation
 
